@@ -1,0 +1,32 @@
+# Vistoria
+
+Checklist para visitar carros usados no telemóvel: estado de cada ponto (OK / atenção / problema), notas por ponto, nota de 1 a 5, preço proposto e ligação ao anúncio. Funciona offline e instala-se como app.
+
+Os dados ficam só no dispositivo (localStorage). Usa **⋮ → Exportar cópia** para guardar um JSON e **Importar** para o recuperar noutro telemóvel.
+
+## Publicar no GitHub Pages
+
+```bash
+git init && git add . && git commit -m "Vistoria"
+git branch -M main
+git remote add origin git@github.com:dferreiramarques/vistoria.git
+git push -u origin main
+```
+
+No GitHub: **Settings → Pages → Deploy from a branch → main / (root)**. Fica em `https://dferreiramarques.github.io/vistoria/`.
+
+## Instalar no Android
+
+Abre o endereço no Chrome → menu → **Instalar app** (ou "Adicionar ao ecrã principal"). Abre em ecrã inteiro e funciona sem rede.
+
+## APK (opcional)
+
+Com a app já no GitHub Pages, vai a pwabuilder.com, cola o endereço e escolhe **Android → Generate**. Dá um APK/AAB que embrulha a mesma webapp.
+
+## Editar
+
+- Checklist e carros iniciais: `js/dados.js`
+- Interface: `js/app.js`, `app.css` (tokens da Nimble)
+- Ao mudar ficheiros, sobe a versão `CACHE` em `sw.js` para os telemóveis apanharem a atualização.
+
+Sem dependências, sem build. Para testar localmente: `python3 -m http.server` e abrir `http://localhost:8000`.
