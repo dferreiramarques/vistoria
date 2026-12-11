@@ -65,7 +65,7 @@ window.VISTORIA_DADOS = {
   ],
 
   // pin: coordenadas "lat,lng" do stand (ou link do Google Maps); o particular de Aldoar é aproximado.
-  // rota: true = marcado para visita. ids 'sv-…' = código do anúncio no Standvirtual.
+  // rota: true = marcado para visita. ids 'sv-…' / 'cj-…' = código do anúncio no Standvirtual / CustoJusto.
   // Carros novos aqui entram nos telemóveis sem apagar notas (os que apagaste não voltam).
   carros: [
     {
@@ -205,6 +205,18 @@ window.VISTORIA_DADOS = {
       url: 'https://www.standvirtual.com/carros/anuncio/renault-megane-sport-tourer-ver-1-3-tce-limited-ID8Q0ykg.html',
       stand: 'Drive Point', local: 'Leça do Balio, Matosinhos', preco: 14900, km: 78729, registo: '03/2022',
       notas: '1.3 TCe Limited, 140 cv, manual, preto. Morada: Rua da Arroteia 847, Leça do Balio.'
+    },
+    {
+      id: 'sv-ID8PVpIA', ordem: 24, titulo: 'Focus SW Connected 2023', pin: '41.532269,-8.761116', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ver-1-0-ecoboost-connected-ID8PVpIA.html',
+      stand: 'Espoauto', local: 'Esposende', preco: 14990, km: 79749, registo: '03/2023',
+      notas: '1.0 EcoBoost Connected, 125 cv, manual, cinzento. Morada: Avenida Comendador Francisco Alves Quintas 523. Versão sem "MHEV" no anúncio: confirmar o sistema híbrido 48 V. A 36 km da Maia (o filtro de raio do Standvirtual não o mostrava).'
+    },
+    {
+      id: 'cj-45433959', ordem: 25, titulo: 'Focus SW ST-Line 2023', pin: '41.415667,-8.522963', rota: false,
+      url: 'https://www.custojusto.pt/braga/veiculos/carros-usados/carrinha/ford-focus-1-0-ecoboost-mhev-s-45433959',
+      stand: 'SS Car Automóveis', local: 'Vila Nova de Famalicão', preco: 14450, km: 60000, registo: '06/2023',
+      notas: '1.0 EcoBoost MHEV ST-Line, 125 cv, manual, preto. Anúncio do CustoJusto: km indicados só por faixa (60 000 a 69 999), pedir o valor exato. Confirmar que é a carrinha SW (o título não diz, mas está na categoria Carrinha). 18 meses de garantia, preço chave na mão.'
     }
   ]
 };
