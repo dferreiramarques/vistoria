@@ -220,3 +220,6 @@ a.btn { text-decoration: none; }
 .stops__cars li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
 .stops__cars a { color: var(--text); font-weight: 600; }
 .stops__cars .btn { margin-left: auto; }
+
+/* aviso flutuante (atualização, instalação) */
+.aviso { position: fixed; z-index: 30; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100% - 32px); padding: 8px 8px 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font-size: 14px; box-shadow: var(--sh-lg); }

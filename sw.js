@@ -1,7 +1,8 @@
 'use strict';
-// Offline: guarda a app no primeiro acesso. Ao mudar ficheiros, sobe a versão.
-var CACHE = 'vistoria-v2';
-var FILES = ['./', 'index.html', 'app.css', 'js/theme.js', 'js/dados.js', 'js/app.js',
+// Offline: guarda a app no primeiro acesso. Vai sempre à rede primeiro (revalidando a
+// cache HTTP), por isso um push novo chega sem subir a versão. Só a mudes para limpar caches.
+var CACHE = 'vistoria-v3';
+var FILES = ['./', 'index.html', 'app.css', 'js/theme.js', 'js/dados.js', 'js/app.js', 'js/pwa.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -15,7 +16,9 @@ self.addEventListener('activate', function (e) {
 // rede primeiro (apanha atualizações do git), cache se estiver offline
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(function (r) {
+  var pedido = e.request.cache === 'no-store' ? e.request : new Request(e.request.url, { cache: 'no-cache', credentials: 'same-origin' });
+  e.respondWith(fetch(pedido).then(function (r) {
+    if (!r.ok) return r;
     var copia = r.clone();
     caches.open(CACHE).then(function (c) { c.put(e.request, copia); });
     return r;

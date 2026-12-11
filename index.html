@@ -13,6 +13,7 @@
   <script src="js/theme.js"></script>
   <script src="js/dados.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/pwa.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -25,12 +26,16 @@
       </a>
       <span class="grow"></span>
       <span id="guardado" class="saved" hidden>Guardado</span>
+      <button class="btn btn--text btn--icon" type="button" id="instalar-topo" aria-label="Instalar app no dispositivo" title="Instalar app" hidden>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      </button>
       <button class="btn btn--text btn--icon" type="button" data-theme-toggle aria-label="Mudar tema"></button>
       <details class="menu" id="menu">
         <summary class="btn btn--text btn--icon" aria-label="Mais opções">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
         </summary>
         <div class="menu__list">
+          <button class="btn btn--text" type="button" id="instalar">Instalar no dispositivo</button>
           <button class="btn btn--text" type="button" id="exportar">Exportar cópia (JSON)</button>
           <button class="btn btn--text" type="button" id="importar">Importar cópia (JSON)</button>
           <button class="btn btn--danger" type="button" id="repor">Repor carros iniciais</button>
@@ -41,6 +46,7 @@
   </header>
 
   <main class="wrap" id="app" tabindex="-1"></main>
+  <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
 <p style="margin:24px auto;padding:0 16px;text-align:center;font-size:13px;opacity:.75"><a href="privacy.html" data-privacy-link style="color:inherit">Privacidade</a></p>
 </body>
 </html>

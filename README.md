@@ -17,7 +17,7 @@ No GitHub: **Settings → Pages → Deploy from a branch → main / (root)**. Fi
 
 ## Instalar no Android
 
-Abre o endereço no Chrome → menu → **Instalar app** (ou "Adicionar ao ecrã principal"). Abre em ecrã inteiro e funciona sem rede.
+Abre o endereço no Chrome e toca no ícone de descarregar no topo (ou **⋮ → Instalar no dispositivo**). No iPhone: Safari → Partilhar → **Adicionar ao ecrã principal**. Abre em ecrã inteiro e funciona sem rede.
 
 ## APK (opcional)
 
@@ -28,7 +28,7 @@ Com a app já no GitHub Pages, vai a pwabuilder.com, cola o endereço e escolhe 
 - Checklist e carros iniciais: `js/dados.js`. Carros novos com `id` novo entram nos telemóveis já em uso sem apagar notas; os que apagaste não voltam.
 - Pin GPS (`pin`): "lat,lng" ou link longo do Google Maps. Os carros marcados para visita aparecem em **Rota**, por ordem otimizada no telemóvel (exata até 9 paragens, aproximada acima), com link para o Google Maps.
 - Interface: `js/app.js`, `app.css` (tokens da Nimble)
-- Ao mudar ficheiros, sobe a versão `CACHE` em `sw.js` para os telemóveis apanharem a atualização.
+- Atualizações: a app instalada verifica o GitHub ao abrir, ao voltar ao ecrã e a cada 30 min. Se houver versão nova, atualiza quando sai do ecrã (ou já, no aviso "Atualizar"). Não é preciso subir `CACHE` em `sw.js`.
 
 Sem dependências, sem build. Para testar localmente: `python3 -m http.server` e abrir `http://localhost:8000`.
 
