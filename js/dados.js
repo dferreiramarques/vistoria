@@ -217,6 +217,96 @@ window.VISTORIA_DADOS = {
       url: 'https://www.custojusto.pt/braga/veiculos/carros-usados/carrinha/ford-focus-1-0-ecoboost-mhev-s-45433959',
       stand: 'SS Car Automóveis', local: 'Vila Nova de Famalicão', preco: 14450, km: 60000, registo: '06/2023',
       notas: '1.0 EcoBoost MHEV ST-Line, 125 cv, manual, preto. Anúncio do CustoJusto: km indicados só por faixa (60 000 a 69 999), pedir o valor exato. Confirmar que é a carrinha SW (o título não diz, mas está na categoria Carrinha). 18 meses de garantia, preço chave na mão.'
+    },
+    {
+      id: 'sv-ID8Q11SC', ordem: 26, titulo: 'Focus SW ST-Line Design 2022', pin: '41.307023,-8.582254', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ver-1-0-ecoboost-mhev-st-line-design-sip-ID8Q11SC.html',
+      stand: 'J. Amorim Automóveis', local: 'Muro, Trofa', preco: 13999, km: 112017, registo: '08/2022',
+      notas: '1.0 EcoBoost MHEV ST-Line Design SIP, 125 cv, manual, cor "outra" no anúncio. Morada: Rua Urbanização nova de vilares, 145. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q1mni', ordem: 27, titulo: 'Focus SW ST-Line 2022', pin: '40.959707,-8.537049', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ver-1-0-ecoboost-st-line-ID8Q1mni.html',
+      stand: 'Stand Tinocar', local: 'São João de Ver, Feira', preco: 14699, km: 118424, registo: '12/2022',
+      notas: '1.0 EcoBoost ST-Line, 125 cv, manual, preto. Morada: Rua do Areal, 300 - EN 1. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car). Versão sem "MHEV" no anúncio: confirmar o sistema híbrido 48 V.'
+    },
+    {
+      id: 'sv-ID8Q1qJH', ordem: 28, titulo: 'Puma ST-Line 2023', pin: '41.415409,-8.525820', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-ID8Q1qJH.html',
+      stand: 'SSCAR Automóveis', local: 'Vila Nova de Famalicão', preco: 14200, km: 104499, registo: '07/2023',
+      notas: '1.0 EcoBoost MHEV ST-Line, 125 cv, manual, cinzento. Morada: Av. 9 de Julho 1055A. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q1rz9', ordem: 29, titulo: 'Puma Titanium 2022', pin: '41.338266,-8.524420', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1rz9.html',
+      stand: 'Dacar Automóveis', local: 'Trofa', preco: 12999, km: 106530, registo: '09/2022',
+      notas: '1.0 EcoBoost MHEV Titanium, 125 cv, manual, azul. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q1sQP', ordem: 30, titulo: 'Puma Titanium 2023', pin: '41.338266,-8.524420', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1sQP.html',
+      stand: 'Dacar Automóveis', local: 'Trofa', preco: 13499, km: 115566, registo: '04/2023',
+      notas: '1.0 EcoBoost MHEV Titanium, 125 cv, manual, cinzento. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q0ne3', ordem: 31, titulo: 'Puma ST-Line 2022', pin: '41.338266,-8.524420', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-ID8Q0ne3.html',
+      stand: 'Dacar Automóveis', local: 'Trofa', preco: 13999, km: 114223, registo: '09/2022',
+      notas: '1.0 EcoBoost MHEV ST-Line, 125 cv, manual, branco. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q0kyQ', ordem: 32, titulo: 'Puma ST-Line X 2023', pin: '41.338266,-8.524420', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-x-vivid-ruby-edition-ID8Q0kyQ.html',
+      stand: 'Dacar Automóveis', local: 'Trofa', preco: 14399, km: 101036, registo: '04/2023',
+      notas: '1.0 EcoBoost MHEV ST-Line X Vivid Ruby Edition, 125 cv, manual, preto. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q11eT', ordem: 33, titulo: 'Puma Titanium 2023', pin: '41.209010,-8.544630', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q11eT.html',
+      stand: 'Showcar', local: 'Ermesinde', preco: 14990, km: 105000, registo: '04/2023',
+      notas: '1.0 EcoBoost MHEV Titanium, 125 cv, manual, preto. Morada: Rua José Joaquim Ribeiro Teles, 569. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q0nho', ordem: 34, titulo: 'Mégane Sport Tourer Equilibre 2023 diesel', pin: '41.198693,-8.626648', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/renault-megane-sport-tourer-ver-1-5-blue-dci-equilibre-ID8Q0nho.html',
+      stand: 'Drive Point', local: 'Leça do Balio, Matosinhos', preco: 14900, km: 107656, registo: '07/2023',
+      notas: '1.5 Blue dCi Equilibre, 115 cv, manual, branco. Morada: Rua da Arroteia 847, Leça do Balio. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car). Motor diesel.'
+    },
+    {
+      id: 'sv-ID8Q1ryW', ordem: 35, titulo: 'Mégane Sport Tourer Equilibre 2023 diesel', pin: '41.307023,-8.582254', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/renault-megane-sport-tourer-ver-1-5-blue-dci-equilibre-ID8Q1ryW.html',
+      stand: 'J. Amorim Automóveis', local: 'Muro, Trofa', preco: 15499, km: 113021, registo: '02/2023',
+      notas: '1.5 Blue dCi Equilibre, 115 cv, manual, preto. Morada: Rua Urbanização nova de vilares, 145. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car). Motor diesel.'
+    },
+    {
+      id: 'sv-ID8Q1qJi', ordem: 36, titulo: 'Kuga ST-Line 2022', pin: '41.415409,-8.525820', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-kuga-ver-1-5-ecoboost-st-line-ID8Q1qJi.html',
+      stand: 'SSCAR Automóveis', local: 'Vila Nova de Famalicão', preco: 14550, km: 103260, registo: '08/2022',
+      notas: '1.5 EcoBoost ST-Line, 150 cv, manual, cinzento. Morada: Av. 9 de Julho 1055A. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q1lF4', ordem: 37, titulo: 'Kuga ST-Line 2022', pin: '41.415409,-8.525820', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-kuga-ver-1-5-ecoboost-st-line-ID8Q1lF4.html',
+      stand: 'SSCAR Automóveis', local: 'Vila Nova de Famalicão', preco: 14450, km: 108469, registo: '07/2022',
+      notas: '1.5 EcoBoost ST-Line, 150 cv, manual, cinzento. Morada: Av. 9 de Julho 1055A. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q1lFe', ordem: 38, titulo: 'Kuga ST-Line 2022', pin: '41.415409,-8.525820', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-kuga-ver-1-5-ecoboost-st-line-ID8Q1lFe.html',
+      stand: 'SSCAR Automóveis', local: 'Vila Nova de Famalicão', preco: 14550, km: 112424, registo: '07/2022',
+      notas: '1.5 EcoBoost ST-Line, 150 cv, manual, cinzento. Morada: Av. 9 de Julho 1055A. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q1nmd', ordem: 39, titulo: 'Kuga ST-Line 2022', pin: '41.415409,-8.525820', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-kuga-ver-1-5-ecoboost-st-line-ID8Q1nmd.html',
+      stand: 'SSCAR Automóveis', local: 'Vila Nova de Famalicão', preco: 14400, km: 109925, registo: '07/2022',
+      notas: '1.5 EcoBoost ST-Line, 150 cv, manual, cinzento. Morada: Av. 9 de Julho 1055A. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
+    },
+    {
+      id: 'sv-ID8PZ9Xj', ordem: 40, titulo: 'Kuga Titanium 2022 diesel', pin: '41.338266,-8.524420', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-kuga-ver-1-5-tdci-ecoblue-titanium-ID8PZ9Xj.html',
+      stand: 'Dacar Automóveis', local: 'Trofa', preco: 15899, km: 109316, registo: '08/2022',
+      notas: '1.5 TDCi EcoBlue Titanium, 120 cv, manual, cinzento. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car). Motor diesel.'
     }
   ]
 };
