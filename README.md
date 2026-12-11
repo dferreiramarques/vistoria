@@ -30,3 +30,7 @@ Com a app já no GitHub Pages, vai a pwabuilder.com, cola o endereço e escolhe 
 - Ao mudar ficheiros, sobe a versão `CACHE` em `sw.js` para os telemóveis apanharem a atualização.
 
 Sem dependências, sem build. Para testar localmente: `python3 -m http.server` e abrir `http://localhost:8000`.
+
+## Privacidade
+
+Nada do que crias é enviado para servidores: os dados ficam no teu browser. Política de privacidade: <https://dferreiramarques.github.io/vistoria/privacy.html>
