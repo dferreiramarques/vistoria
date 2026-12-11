@@ -349,6 +349,138 @@ window.VISTORIA_DADOS = {
       url: 'https://www.standvirtual.com/carros/anuncio/seat-leon-st-ver-1-0-tsi-style-ID8PNGiH.html',
       stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 15999, km: 36206, registo: '07/2023',
       notas: '1.0 TSI Style, 110 cv, manual, branco. Morada: Rua Amândio Ferreira da Silva 65. 18 meses de garantia. Motor TSI fiável; no Leon de 2020 em diante testar o ecrã/infotainment (falhas de software conhecidas). Poucos km. Mesmo stand de vários Puma, Kuga e Focus SW.'
+    },
+    {
+      id: 'sv-ID8Q0Pu7', ordem: 48, titulo: 'Tipo Station Wagon 2023', pin: '41.180703,-8.580592', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/fiat-tipo-station-wagon-ver-1-0-gse-t3-ID8Q0Pu7.html',
+      stand: 'MCoutinho Usados Porto', local: 'Rio Tinto, Gondomar', preco: 14357, km: 32916, registo: '07/2023',
+      notas: '1.0 GSE T3, 101 cv, manual, cinzento. Morada: Estrada Exterior da Circunvalação 3708. 36 meses de garantia do stand. Motor Firefly 3 cilindros com corrente, sem problemas crónicos conhecidos.'
+    },
+    {
+      id: 'sv-ID8Q1r3W', ordem: 49, titulo: 'Astra Sports Tourer Ultimate 2022', pin: '41.187520,-8.661242', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/opel-astra-sports-tourer-ver-1-4-t-ultimate-cvt-s-s-ID8Q1r3W.html',
+      stand: 'MS Automóveis', local: 'Senhora da Hora, Matosinhos', preco: 13950, km: 116000, registo: '04/2022',
+      notas: '1.4 T Ultimate CVT, 145 cv, automática CVT, branco. Morada: Rua das Andorinhas 79. 18 meses de garantia do stand. Caixa CVT: no ensaio confirmar que não patina nem dá esticões, e pedir prova de mudança do óleo da caixa. Muitos km (provável ex-frota).'
+    },
+    {
+      id: 'sv-ID8Q1cxw', ordem: 50, titulo: 'i30 SW Style Plus 2022', pin: '41.561626,-8.419864', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/hyundai-i30-sw-ver-1-0-t-gdi-style-plus-ID8Q1cxw.html',
+      stand: 'LSC Automóveis', local: 'São Vicente, Braga', preco: 14900, km: 83529, registo: '06/2022',
+      notas: '1.0 T-GDi Style Plus, 120 cv, manual, cinzento. Morada: Rua Cónego Luciano Afonso dos Santos 41 A/B. 18 meses de garantia do stand. Motor T-GDi fiável. A Hyundai dá 5 anos de garantia de fábrica sem limite de km: confirmar se ainda está ativa (até à data de 5 anos da matrícula).'
+    },
+    {
+      id: 'sv-ID8Q14gQ', ordem: 51, titulo: 'i30 SW Style 2022', pin: '41.033918,-8.557827', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/hyundai-i30-sw-ver-1-0-t-gdi-style-ID8Q14gQ.html',
+      stand: 'MPB Motors', local: 'Pedroso, Gaia', preco: 14990, km: 82400, registo: '03/2022',
+      notas: '1.0 T-GDi Style, 120 cv, manual, cinzento. Morada: Rua Ernesto Gonçalves 894. 18 meses de garantia do stand. Motor T-GDi fiável. A Hyundai dá 5 anos de garantia de fábrica sem limite de km: confirmar se ainda está ativa (até à data de 5 anos da matrícula).'
+    },
+    {
+      id: 'sv-ID8Q1iZW', ordem: 52, titulo: '308 SW Allure Pack 2023', pin: '41.336446,-8.532386', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ver-1-2-puretech-allure-pack-ID8Q1iZW.html',
+      stand: 'Nortecar', local: 'Trofa', preco: 14650, km: 94000, registo: '07/2023',
+      notas: '1.2 PureTech Allure Pack, 130 cv, manual, branco. Morada: Rua Martins Sarmento Arqueólogo 7. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia.'
+    },
+    {
+      id: 'sv-ID8Q1nGD', ordem: 53, titulo: '308 SW Active Pack 2022', pin: '41.172958,-8.567178', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ver-1-2-puretech-active-pack-ID8Q1nGD.html',
+      stand: 'Nascentemotor', local: 'Valbom, Gondomar', preco: 15950, km: 43997, registo: '07/2022',
+      notas: '1.2 PureTech Active Pack, 130 cv, manual, cinzento. Morada: Estrada Exterior da Circunvalação 1808. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia.'
+    },
+    {
+      id: 'sv-ID8Q1f8P', ordem: 54, titulo: '308 SW automático 2023', pin: '41.336446,-8.532386', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ID8Q1f8P.html',
+      stand: 'Nortecar', local: 'Trofa', preco: 14500, km: 104000, registo: '03/2023',
+      notas: '1.2 PureTech (versão não indicada), 130 cv, automática EAT8, preto. Morada: Rua Martins Sarmento Arqueólogo 7. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia. Mais de 100 000 km: pedir histórico de revisões.'
+    },
+    {
+      id: 'sv-ID8Q0t6S', ordem: 55, titulo: '308 SW Active Pack 2023', pin: '41.336446,-8.532386', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ver-puretech-130-active-pack-ID8Q0t6S.html',
+      stand: 'Nortecar', local: 'Trofa', preco: 14700, km: 90931, registo: '06/2023',
+      notas: 'PureTech 130 Active Pack, 130 cv, manual, cinzento. Morada: Rua Martins Sarmento Arqueólogo 7. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia.'
+    },
+    {
+      id: 'sv-ID8PLQAF', ordem: 56, titulo: '308 SW Active Pack 2023', pin: '41.534321,-8.460588', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ver-1-2-puretech-active-pack-ID8PLQAF.html',
+      stand: 'Filinto Mota Braga', local: 'Sequeira, Braga', preco: 15590, km: 94000, registo: '02/2023',
+      notas: '1.2 PureTech Active Pack, 130 cv, manual, cinzento. Morada: Av. de Sequeira 20. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia.'
+    },
+    {
+      id: 'sv-ID8PXEkg', ordem: 57, titulo: '308 SW Active Pack 2023', pin: '41.206111,-8.602320', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ver-1-2-puretech-active-pack-ID8PXEkg.html',
+      stand: 'MotorNext', local: 'Maia', preco: 15990, km: 47970, registo: '06/2023',
+      notas: '1.2 PureTech Active Pack, 130 cv, manual, cinzento. Morada: Rua de Terramonte 478. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia.'
+    },
+    {
+      id: 'sv-ID8Q1pGM', ordem: 58, titulo: '308 SW Active 2023', pin: '41.164650,-8.658650', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ver-1-2-puretech-active-ID8Q1pGM.html',
+      stand: 'Flexicar Porto', local: 'Ramalde, Porto', preco: 14990, km: 60623, registo: '02/2023',
+      notas: '1.2 PureTech Active, 130 cv, manual, cinzento. Morada: Rua de Delfim Ferreira 638. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia. Acrescem 390 € de despesas administrativas (15 380 € no total).'
+    },
+    {
+      id: 'sv-ID8Q0l4Q', ordem: 59, titulo: '308 SW Active Pack 2023', pin: '41.534321,-8.460588', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ver-1-2-puretech-active-pack-ID8Q0l4Q.html',
+      stand: 'Filinto Mota Braga', local: 'Sequeira, Braga', preco: 15290, km: 102029, registo: '03/2023',
+      notas: '1.2 PureTech Active Pack, 130 cv, manual, cinzento. Morada: Av. de Sequeira 20. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia. Mais de 100 000 km: pedir histórico de revisões.'
+    },
+    {
+      id: 'sv-ID8PVVe3', ordem: 60, titulo: '308 SW Active Pack 2023', pin: '41.188940,-8.630360', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ver-1-2-puretech-active-pack-ID8PVVe3.html',
+      stand: 'Filinto Mota Porto', local: 'Senhora da Hora, Matosinhos', preco: 14890, km: 112860, registo: '03/2023',
+      notas: '1.2 PureTech Active Pack, 130 cv, manual, preto. Morada: Estrada Exterior da Circunvalação 10686. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia. Mais de 100 000 km: pedir histórico de revisões.'
+    },
+    {
+      id: 'sv-ID8Q0D47', ordem: 61, titulo: '308 SW Active Pack 2023', pin: '41.053487,-8.567241', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ver-puretech-130-active-pack-ID8Q0D47.html',
+      stand: 'Trindade Automóveis', local: 'Vila Nova de Gaia', preco: 14998, km: 104200, registo: '08/2023',
+      notas: 'PureTech 130 Active Pack, 130 cv, manual, verde. Morada: Rua da Presa Seca 115. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia. Acrescem 250 € de despesas administrativas (15 248 € no total). Mais de 100 000 km: pedir histórico de revisões.'
+    },
+    {
+      id: 'sv-ID8Q1mKa', ordem: 62, titulo: 'Leon ST Style 2022', pin: '41.424114,-8.303607', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/seat-leon-st-ver-1-0-tsi-style-ID8Q1mKa.html',
+      stand: 'Dreamskey', local: 'Urgezes, Guimarães', preco: 14800, km: 85090, registo: '05/2022',
+      notas: '1.0 TSI Style, 110 cv, manual, preto. Morada: R. Rodovia de Covas 2620. 18 meses de garantia do stand. Motor TSI fiável; no Leon de 2020 em diante testar o ecrã/infotainment (falhas de software conhecidas).'
+    },
+    {
+      id: 'sv-ID8PVWYp', ordem: 63, titulo: '308 SW Active Pack 2023', pin: '41.201951,-8.341737', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-308-sw-ver-1-2-puretech-active-pack-ID8PVWYp.html',
+      stand: 'Filinto Mota Paredes', local: 'Paredes', preco: 15290, km: 113000, registo: '03/2023',
+      notas: '1.2 PureTech Active Pack, 130 cv, manual, cinzento. Morada: R. Central do Bairro 13. 18 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver nível e consumo de óleo, e confirmar na rede Stellantis se está abrangido pela garantia alargada da correia. Mais de 100 000 km: pedir histórico de revisões.'
+    },
+    {
+      id: 'sv-ID8Q1mEe', ordem: 64, titulo: 'Leon ST Style 2022', pin: '41.446690,-8.346020', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/seat-leon-st-ver-1-0-tsi-style-ID8Q1mEe.html',
+      stand: 'Lowage Guimarães', local: 'Silvares, Guimarães', preco: 14800, km: 84000, registo: '06/2022',
+      notas: '1.0 TSI Style, 110 cv, manual, branco. Morada: Rua 25 de Abril 193. 18 meses de garantia do stand. Motor TSI fiável; no Leon de 2020 em diante testar o ecrã/infotainment (falhas de software conhecidas).'
+    },
+    {
+      id: 'sv-ID8Q1eFr', ordem: 65, titulo: 'Jogger ECO-G Extreme 2022', pin: '41.190080,-8.498970', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/dacia-jogger-ver-1-0-eco-g-extreme-bi-fuel-ID8Q1eFr.html',
+      stand: 'SampaioCar', local: 'Valongo', preco: 13990, km: 107970, registo: '03/2022',
+      notas: '1.0 ECO-G Extreme Bi-Fuel (5 lugares), 101 cv, manual, castanho. Morada: Rua Dr. Costa Almeida 99. 18 meses de garantia do stand. Mesmo motor ECO-G do Duster (gasolina + GPL): testar a passagem para GPL e pedir a inspeção do sistema GPL. Mais de 100 000 km: pedir histórico de revisões.'
+    },
+    {
+      id: 'sv-ID8Q1uiG', ordem: 66, titulo: 'Jogger ECO-G SL Extreme 7L 2024', pin: '41.174631,-8.599121', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/dacia-jogger-ver-1-0-eco-g-sl-extreme-7l-bi-fuel-ID8Q1uiG.html',
+      stand: 'Chamauto Porto', local: 'Paranhos, Porto', preco: 15750, km: 95000, registo: '11/2024',
+      notas: '1.0 ECO-G SL Extreme 7 lugares Bi-Fuel, 101 cv, manual, branco. Morada: Rua Actor Ferreira da Silva 373. 18 meses de garantia do stand. Mesmo motor ECO-G do Duster (gasolina + GPL): testar a passagem para GPL e pedir a inspeção do sistema GPL.'
+    },
+    {
+      id: 'sv-ID8Q11vW', ordem: 67, titulo: 'Jogger SL Extreme+ 7L 2023', pin: '41.532269,-8.761116', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/dacia-jogger-ver-1-0-tce-sl-extremeplus-up-go-7l-ID8Q11vW.html',
+      stand: 'Espoauto', local: 'Esposende', preco: 14990, km: 50799, registo: '05/2023',
+      notas: '1.0 TCe SL Extreme+ Up&Go 7 lugares, 110 cv, manual, cinzento. Morada: Avenida Comendador Francisco Alves Quintas 523. 18 meses de garantia do stand. Motor TCe 110 só a gasolina, sem problemas crónicos conhecidos. Acrescem 200 € de despesas administrativas (15 190 € no total).'
+    },
+    {
+      id: 'sv-ID8Q1hSZ', ordem: 68, titulo: 'Jogger ECO-G Extreme 7L 2023', pin: '41.441690,-8.138500', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/dacia-jogger-ver-1-0-eco-g-extreme-7l-bi-fuel-ID8Q1hSZ.html',
+      stand: 'Volante Sedutor', local: 'Quinchães, Fafe', preco: 14500, km: 107864, registo: '12/2023',
+      notas: '1.0 ECO-G Extreme 7 lugares Bi-Fuel, 101 cv, manual, branco. Morada: Rua de Cavadas 37. 18 meses de garantia do stand. Mesmo motor ECO-G do Duster (gasolina + GPL): testar a passagem para GPL e pedir a inspeção do sistema GPL. O stand diz que o preço já inclui despesas e transferência. Mais de 100 000 km: pedir histórico de revisões.'
+    },
+    {
+      id: 'sv-ID8Q1a8Q', ordem: 69, titulo: 'Jogger Extreme 7L 2022', pin: '41.441690,-8.138500', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/dacia-jogger-ver-tce-110-7l-extreme-ID8Q1a8Q.html',
+      stand: 'Volante Sedutor', local: 'Quinchães, Fafe', preco: 14450, km: 57695, registo: '08/2022',
+      notas: 'TCe 110 Extreme 7 lugares, 110 cv, manual, branco. Morada: Rua de Cavadas 37. 18 meses de garantia do stand. Motor TCe 110 só a gasolina, sem problemas crónicos conhecidos. O stand diz que o preço já inclui despesas e transferência.'
     }
   ]
 };
