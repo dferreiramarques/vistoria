@@ -1,6 +1,6 @@
 'use strict';
 // Offline: guarda a app no primeiro acesso. Ao mudar ficheiros, sobe a versão.
-var CACHE = 'vistoria-v1';
+var CACHE = 'vistoria-v2';
 var FILES = ['./', 'index.html', 'app.css', 'js/theme.js', 'js/dados.js', 'js/app.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 

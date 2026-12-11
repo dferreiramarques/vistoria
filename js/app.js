@@ -6,7 +6,7 @@
   var D = window.VISTORIA_DADOS;
   var ESTADOS = ['ok', 'warn', 'bad'];
   var SITUACOES = [
-    ['visitar', 'A visitar'], ['visto', 'Visto'], ['favorito', 'Favorito'], ['descartado', 'Descartado']
+    ['visitar', 'Por ver'], ['visto', 'Visto'], ['favorito', 'Favorito'], ['descartado', 'Descartado']
   ];
   var TOTAL = D.secoes.reduce(function (n, s) { return n + s.itens.length; }, 0);
   var filtro = 'todos';
@@ -19,7 +19,10 @@
     ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
     note: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',
     star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
-    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    route: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',
+    loc: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/>'
   };
   function ico(nome, cheio) {
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -51,6 +54,40 @@
   function urlSegura(u) { return /^https?:\/\//i.test(u) ? u : ''; }
   function novoId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
+  // Pin GPS: aceita "41.12, -8.64", graus/minutos/segundos ou um link longo do Google Maps.
+  // Links curtos (maps.app.goo.gl) não dá para ler sem rede: aí copia-se as coordenadas.
+  function lerPin(t) {
+    t = String(t || '').trim();
+    if (!t) return null;
+    var N = '(-?\\d{1,3}(?:\\.\\d+)?)';
+    var pats = [
+      new RegExp('!3d' + N + '!4d' + N),
+      new RegExp('@' + N + ',\\s*' + N),
+      new RegExp('[?&](?:q|query|ll|destination|center)=' + N + '(?:,|%2C)\\s*' + N, 'i'),
+      new RegExp('^' + N + '\\s*[,;\\s]\\s*' + N + '$')
+    ];
+    for (var i = 0; i < pats.length; i++) {
+      var m = pats[i].exec(t);
+      if (m) return pinValido(Number(m[1]), Number(m[2]));
+    }
+    var g = /(\d+)°\s*(\d+)'\s*([\d.]+)"\s*([NS])[\s,]+(\d+)°\s*(\d+)'\s*([\d.]+)"\s*([EW])/i.exec(t);
+    if (g) {
+      var lat = (+g[1] + g[2] / 60 + g[3] / 3600) * (/s/i.test(g[4]) ? -1 : 1);
+      var lng = (+g[5] + g[6] / 60 + g[7] / 3600) * (/w/i.test(g[8]) ? -1 : 1);
+      return pinValido(lat, lng);
+    }
+    return null;
+  }
+  function pinValido(lat, lng) {
+    return isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && (lat || lng) ? [lat, lng] : null;
+  }
+  function pinTxt(p) { return +p[0].toFixed(6) + ',' + +p[1].toFixed(6); }
+  function urlMapa(c) {
+    var p = lerPin(c.pin);
+    var q = p ? pinTxt(p) : [c.stand, c.local].filter(Boolean).join(', ');
+    return q ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) : '';
+  }
+
   function limparCarro(c, i) {
     c = c && typeof c === 'object' ? c : {};
     var checks = {};
@@ -71,22 +108,49 @@
       preco: num(c.preco), km: num(c.km), registo: str(c.registo, 20),
       proposta: num(c.proposta), nota: Math.min(5, num(c.nota) || 0),
       situacao: sit, notas: str(c.notas, 4000), visita: str(c.visita, 20),
+      pin: (function (p) { return p ? pinTxt(p) : ''; })(lerPin(str(c.pin, 300))),
+      rota: c.rota === true,
       checks: checks
     };
   }
   function limpar(d) {
     var lista = d && Array.isArray(d.carros) ? d.carros : [];
-    return { v: 1, carros: lista.slice(0, 200).map(limparCarro) };
+    var apagados = d && Array.isArray(d.apagados) ? d.apagados.filter(function (x) { return typeof x === 'string'; }).slice(0, 500) : [];
+    return { v: 2, carros: lista.slice(0, 200).map(limparCarro), apagados: apagados };
   }
   function inicial() { return limpar({ carros: D.carros }); }
+  function eInicial(id) { return D.carros.some(function (s) { return s.id === id; }); }
+
+  // Carros novos em dados.js entram sem apagar nada do que já está no telemóvel.
+  // Os que apagaste ficam em "apagados" e não voltam. Pins novos preenchem só pins vazios.
+  function juntarIniciais(d, antigo) {
+    var tem = {};
+    d.carros.forEach(function (c) { tem[c.id] = c; });
+    if (antigo) {
+      // dados de antes desta versão: dos 6 iniciais de então, os que faltam foram apagados por ti
+      ['socar-canidelo', 'scar-2023', 'particular-aldoar', 'scar-2022', 'dacar-stline', 'maiamotor'].forEach(function (id) {
+        if (!tem[id] && d.apagados.indexOf(id) < 0) d.apagados.push(id);
+      });
+    }
+    inicial().carros.forEach(function (s) {
+      var c = tem[s.id];
+      if (!c) { if (d.apagados.indexOf(s.id) < 0 && d.carros.length < 200) d.carros.push(s); }
+      else if (!c.pin && s.pin) c.pin = s.pin;
+    });
+    return d;
+  }
   function carregar() {
     try {
       var raw = localStorage.getItem(KEY);
-      if (raw) return limpar(JSON.parse(raw));
+      if (raw) {
+        var j = JSON.parse(raw);
+        return juntarIniciais(limpar(j), !Array.isArray(j.apagados));
+      }
     } catch (e) { /* dados estragados: recomeça */ }
     return inicial();
   }
   var db = carregar();
+  try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* guarda-se na próxima alteração */ }
 
   var aviso;
   function guardar() {
@@ -139,6 +203,11 @@
       db.carros.push(c); guardar(); location.hash = '#/c/' + c.id;
     });
     novo.appendChild(ico('plus')); novo.appendChild(document.createTextNode('Carro'));
+    var nRota = db.carros.filter(function (c) { return c.rota; }).length;
+    var rota = el('a', 'btn');
+    rota.href = '#/rota';
+    rota.appendChild(ico('route')); rota.appendChild(document.createTextNode('Rota · ' + nRota));
+    cab.appendChild(rota);
     cab.appendChild(novo);
     main.appendChild(cab);
 
@@ -184,6 +253,11 @@
       var top = el('div', 'card__top');
       top.appendChild(el('span', 'rank', '#' + c.ordem));
       top.appendChild(el('strong', 'card__title', c.titulo));
+      if (c.rota) {
+        var cr = el('span', 'chip chip--rota');
+        cr.appendChild(ico('pin')); cr.appendChild(document.createTextNode('Visita'));
+        cr.title = 'Marcado para visita'; top.appendChild(cr);
+      }
       top.appendChild(el('span', 'chip chip--' + c.situacao, nomeSit(c.situacao)));
       a.appendChild(top);
       a.appendChild(el('div', 'card__meta', [c.stand, c.local].filter(Boolean).join(' · ') || 'Sem stand'));
@@ -235,6 +309,21 @@
     function atualizarLink() { link.hidden = !c.url; if (c.url) link.href = c.url; }
     atualizarLink();
     linha.appendChild(link);
+    var mapa = el('a', 'btn');
+    mapa.target = '_blank'; mapa.rel = 'noopener noreferrer';
+    mapa.appendChild(ico('pin')); mapa.appendChild(document.createTextNode('Mapa'));
+    function atualizarMapa() { var u = urlMapa(c); mapa.hidden = !u; if (u) mapa.href = u; }
+    atualizarMapa();
+    linha.appendChild(mapa);
+    var marcar = btn('btn btn--toggle', '', function () {
+      c.rota = !c.rota; pintarMarcar(); guardar();
+    });
+    function pintarMarcar() {
+      marcar.setAttribute('aria-pressed', String(c.rota));
+      marcar.replaceChildren(ico('route'), document.createTextNode(c.rota ? 'Marcado para visita' : 'Marcar para visita'));
+    }
+    pintarMarcar();
+    linha.appendChild(marcar);
     var sit = el('select', 'select');
     sit.setAttribute('aria-label', 'Estado');
     SITUACOES.forEach(function (s) { var o = el('option', null, s[1]); o.value = s[0]; sit.appendChild(o); });
@@ -282,8 +371,26 @@
     }, { placeholder: 'https://www.standvirtual.com/…' });
     urlCampo.classList.add('field--wide');
     g.appendChild(urlCampo);
-    g.appendChild(campo('Stand / vendedor', c.stand, 'text', function (v) { c.stand = v; }));
-    g.appendChild(campo('Local', c.local, 'text', function (v) { c.local = v; }));
+    g.appendChild(campo('Stand / vendedor', c.stand, 'text', function (v) { c.stand = v; atualizarMapa(); }));
+    g.appendChild(campo('Local', c.local, 'text', function (v) { c.local = v; atualizarMapa(); }));
+    var pinCampo = campo('Pin GPS do stand (Google Maps)', c.pin, 'text', function (v) {
+      var p = lerPin(v);
+      c.pin = p ? pinTxt(p) : '';
+      estadoPin(v); atualizarMapa();
+    }, { placeholder: '41.1234, -8.6123 ou link do Google Maps', inputmode: 'text', autocomplete: 'off' });
+    pinCampo.classList.add('field--wide');
+    var pinAjuda = el('span', 'field__hint');
+    function estadoPin(v) {
+      v = String(v || '').trim();
+      pinAjuda.classList.toggle('field__hint--bad', !!v && !c.pin);
+      if (c.pin) pinAjuda.textContent = 'Pin: ' + c.pin.replace(',', ', ');
+      else if (/goo\.gl|maps\.app/i.test(v)) pinAjuda.textContent = 'Link curto não tem coordenadas. No Maps, toca no pin e copia os números (ex.: 41.1234, -8.6123).';
+      else if (v) pinAjuda.textContent = 'Não encontrei coordenadas neste texto.';
+      else pinAjuda.textContent = 'No Google Maps, carrega no stand e copia as coordenadas ou o link do browser.';
+    }
+    estadoPin(c.pin);
+    pinCampo.appendChild(pinAjuda);
+    g.appendChild(pinCampo);
     g.appendChild(campo('Contacto', c.contacto, 'tel', function (v) { c.contacto = v; }));
     g.appendChild(campo('Data da visita', c.visita, 'date', function (v) { c.visita = v; }));
     g.appendChild(campo('Preço (€)', c.preco, 'number', function (v) { c.preco = num(v); }));
@@ -370,11 +477,232 @@
     var apagar = btn('btn btn--danger', '', function () {
       if (!window.confirm('Apagar "' + c.titulo + '" e as notas da visita?')) return;
       db.carros = db.carros.filter(function (x) { return x.id !== c.id; });
+      if (eInicial(c.id) && db.apagados.indexOf(c.id) < 0) db.apagados.push(c.id);
       guardar(); location.hash = '#/';
     });
     apagar.appendChild(ico('trash')); apagar.appendChild(document.createTextNode('Apagar este carro'));
     var fim = el('div', 'foot'); fim.appendChild(apagar);
     main.appendChild(fim);
+  }
+
+  // ── rota de visitas ────────────────────────────────────────────────────
+  // Otimização determinística, toda no telemóvel (sem IA nem rede):
+  // distância em linha reta (haversine); ordem exata até 9 paragens,
+  // acima disso vizinho mais próximo + 2-opt. Por estrada pode haver melhor ordem.
+  var ROTA_EXATA = 9;
+  var MAPS_MAX = 10; // Google Maps aceita destino + 9 paragens intermédias por link
+  var opRota = { inicio: 'stand', volta: false, gps: null, aviso: '' };
+
+  function km(a, b) {
+    var R = 6371, r = Math.PI / 180;
+    var dLat = (b[0] - a[0]) * r, dLng = (b[1] - a[1]) * r;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function custoRota(ordem, pts, orig, volta) {
+    var d = 0, prev = orig;
+    ordem.forEach(function (i) { if (prev) d += km(prev, pts[i]); prev = pts[i]; });
+    if (volta && ordem.length) d += km(prev, orig || pts[ordem[0]]);
+    return d;
+  }
+  function otimizarRota(pts, orig, volta) {
+    var n = pts.length, idx = pts.map(function (_, i) { return i; });
+    if (n < 2) return idx;
+    if (n <= ROTA_EXATA) {
+      var best = Infinity, bestOrd = idx, cur = [], usado = [];
+      (function dfs(prev, acc) {
+        if (acc >= best) return;
+        if (cur.length === n) {
+          var t = acc + (volta ? km(prev, orig || pts[cur[0]]) : 0);
+          if (t < best) { best = t; bestOrd = cur.slice(); }
+          return;
+        }
+        for (var i = 0; i < n; i++) {
+          if (usado[i]) continue;
+          usado[i] = true; cur.push(i);
+          dfs(pts[i], acc + (prev ? km(prev, pts[i]) : 0));
+          cur.pop(); usado[i] = false;
+        }
+      })(orig, 0);
+      return bestOrd;
+    }
+    function custo(o) { return custoRota(o, pts, orig, volta); }
+    function vizinho(inicio) {
+      var resto = idx.slice(), ordem = [], prev = orig;
+      if (inicio != null) { ordem.push(inicio); resto.splice(resto.indexOf(inicio), 1); prev = pts[inicio]; }
+      while (resto.length) {
+        var k = 0;
+        for (var j = 1; j < resto.length; j++) if (km(prev, pts[resto[j]]) < km(prev, pts[resto[k]])) k = j;
+        prev = pts[resto[k]]; ordem.push(resto.splice(k, 1)[0]);
+      }
+      return ordem;
+    }
+    var melhor = null;
+    (orig ? [null] : idx).forEach(function (s) {
+      var o = vizinho(s);
+      if (!melhor || custo(o) < custo(melhor)) melhor = o;
+    });
+    var cm = custo(melhor), mudou = true;
+    while (mudou) {
+      mudou = false;
+      for (var i = 0; i < n - 1; i++) for (var j = i + 1; j < n; j++) {
+        var t = melhor.slice(0, i).concat(melhor.slice(i, j + 1).reverse(), melhor.slice(j + 1));
+        var ct = custo(t);
+        if (ct < cm - 1e-9) { melhor = t; cm = ct; mudou = true; }
+      }
+    }
+    return melhor;
+  }
+  function linksMaps(seq, orig) {
+    seq = seq.slice();
+    var o = orig || seq.shift(), links = [];
+    while (seq.length) {
+      var parte = seq.splice(0, MAPS_MAX), dest = parte.pop();
+      var u = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(pinTxt(o)) +
+        '&destination=' + encodeURIComponent(pinTxt(dest)) +
+        (parte.length ? '&waypoints=' + encodeURIComponent(parte.map(pinTxt).join('|')) : '') + '&travelmode=driving';
+      links.push(u); o = dest;
+    }
+    return links;
+  }
+  function fmtKm(d) { return d.toLocaleString('pt-PT', { maximumFractionDigits: d < 10 ? 1 : 0 }) + ' km'; }
+
+  function vistaRota(main) {
+    var cab = el('div', 'head');
+    var voltar = btn('btn btn--text btn--icon', '', function () { location.hash = '#/'; }, 'Voltar à lista');
+    voltar.appendChild(ico('back'));
+    cab.appendChild(voltar);
+    cab.appendChild(el('h1', 'h1', 'Rota de visitas'));
+    main.appendChild(cab);
+
+    var marcados = db.carros.filter(function (c) { return c.rota; });
+    if (!marcados.length) {
+      main.appendChild(el('p', 'empty', 'Nenhum carro marcado. Abre um carro e toca em "Marcar para visita".'));
+      return;
+    }
+    var semPin = marcados.filter(function (c) { return !c.pin; });
+    // carros no mesmo pin (mesmo stand) são uma só paragem
+    var paragens = [], porPin = {};
+    marcados.forEach(function (c) {
+      if (!c.pin) return;
+      if (!porPin[c.pin]) { porPin[c.pin] = { p: lerPin(c.pin), carros: [] }; paragens.push(porPin[c.pin]); }
+      porPin[c.pin].carros.push(c);
+    });
+
+    // opções
+    var op = el('section', 'panel');
+    var ini = el('div', 'filters');
+    ini.setAttribute('role', 'group'); ini.setAttribute('aria-label', 'Ponto de partida');
+    [['stand', 'Começar no melhor stand'], ['gps', 'Começar onde estou']].forEach(function (o) {
+      var b = btn('filter', o[1], function () {
+        if (o[0] === 'gps') pedirGps(); else { opRota.inicio = 'stand'; opRota.aviso = ''; render(); }
+      });
+      b.setAttribute('aria-pressed', String(opRota.inicio === o[0]));
+      ini.appendChild(b);
+    });
+    op.appendChild(ini);
+    var chk = el('label', 'check');
+    var cb = el('input'); cb.type = 'checkbox'; cb.checked = opRota.volta;
+    cb.addEventListener('change', function () { opRota.volta = cb.checked; render(); });
+    chk.appendChild(cb); chk.appendChild(document.createTextNode('Voltar ao ponto de partida'));
+    op.appendChild(chk);
+    if (opRota.aviso) op.appendChild(el('p', 'field__hint field__hint--bad', opRota.aviso));
+    main.appendChild(op);
+
+    var orig = opRota.inicio === 'gps' && opRota.gps ? opRota.gps : null;
+    if (paragens.length) {
+      var pts = paragens.map(function (s) { return s.p; });
+      var ordem = otimizarRota(pts, orig, opRota.volta);
+      var total = custoRota(ordem, pts, orig, opRota.volta);
+      var seq = ordem.map(function (i) { return pts[i]; });
+      if (opRota.volta) seq.push(orig || seq[0]);
+
+      var res = el('section', 'panel');
+      var nCarros = paragens.reduce(function (n, s) { return n + s.carros.length; }, 0);
+      res.appendChild(el('p', 'route__total',
+        paragens.length + (paragens.length === 1 ? ' paragem · ' : ' paragens · ') + nCarros + (nCarros === 1 ? ' carro · ' : ' carros · ') +
+        '≈ ' + fmtKm(total * 1.3) + ' de estrada'));
+      var links = linksMaps(seq, orig);
+      var row = el('div', 'row');
+      links.forEach(function (u, i) {
+        var a = el('a', 'btn btn--primary');
+        a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.appendChild(ico('route'));
+        a.appendChild(document.createTextNode(links.length > 1 ? 'Google Maps · parte ' + (i + 1) : 'Abrir rota no Google Maps'));
+        row.appendChild(a);
+      });
+      res.appendChild(row);
+
+      var ol = el('ol', 'stops');
+      var prev = orig;
+      if (orig) ol.appendChild(paragem('·', 'Onde estou', null, null));
+      ordem.forEach(function (i, n) {
+        var s = paragens[i];
+        var d = prev ? km(prev, s.p) * 1.3 : null;
+        ol.appendChild(paragem(String(n + 1), [s.carros[0].stand, s.carros[0].local].filter(Boolean).join(' · ') || 'Stand sem nome', s, d));
+        prev = s.p;
+      });
+      if (opRota.volta) ol.appendChild(paragem('↩', orig ? 'Voltar onde estava' : 'Voltar à 1.ª paragem', null, km(prev, orig || paragens[ordem[0]].p) * 1.3));
+      res.appendChild(ol);
+      res.appendChild(el('p', 'field__hint', 'Ordem calculada no telemóvel com distâncias em linha reta (km de estrada ≈ ×1,3). ' +
+        (paragens.length <= ROTA_EXATA ? 'Com ' + paragens.length + ' paragens a ordem é a mais curta em linha reta; por estrada pode haver diferenças.' :
+          'Acima de ' + ROTA_EXATA + ' paragens a ordem é aproximada.')));
+      main.appendChild(res);
+    }
+
+    if (semPin.length) {
+      var sp = el('section', 'panel');
+      sp.appendChild(el('h2', 'h2', 'Fora da rota: sem pin GPS'));
+      var ul = el('ul', 'stops__cars');
+      semPin.forEach(function (c) {
+        var li = el('li'), a = el('a', null, c.titulo);
+        a.href = '#/c/' + c.id; li.appendChild(a);
+        if (c.stand || c.local) li.appendChild(el('span', 'muted', ' · ' + [c.stand, c.local].filter(Boolean).join(' · ')));
+        ul.appendChild(li);
+      });
+      sp.appendChild(ul);
+      sp.appendChild(el('p', 'field__hint', 'Abre cada um e cola o pin em "Dados do anúncio".'));
+      main.appendChild(sp);
+    }
+
+    function paragem(num, nome, s, d) {
+      var li = el('li', 'stop');
+      li.appendChild(el('span', 'stop__n', num));
+      var corpo = el('div', 'stop__body');
+      var t = el('div', 'stop__head');
+      t.appendChild(el('strong', 'grow', nome));
+      if (d != null) t.appendChild(el('span', 'muted mono', '+' + fmtKm(d)));
+      if (s) {
+        var m = el('a', 'btn btn--text btn--icon btn--sm');
+        m.href = urlMapa(s.carros[0]); m.target = '_blank'; m.rel = 'noopener noreferrer';
+        m.setAttribute('aria-label', 'Abrir ' + nome + ' no mapa');
+        m.appendChild(ico('pin')); t.appendChild(m);
+      }
+      corpo.appendChild(t);
+      if (s) {
+        var ul = el('ul', 'stops__cars');
+        s.carros.forEach(function (c) {
+          var li2 = el('li'), a = el('a', null, c.titulo);
+          a.href = '#/c/' + c.id; li2.appendChild(a);
+          li2.appendChild(el('span', 'muted', ' · ' + eur(c.preco) + (c.contacto ? ' · ' + c.contacto : '')));
+          var tira = btn('btn btn--text btn--sm', 'Tirar', function () { c.rota = false; guardar(); render(); }, 'Tirar ' + c.titulo + ' da rota');
+          li2.appendChild(tira);
+          ul.appendChild(li2);
+        });
+        corpo.appendChild(ul);
+      }
+      li.appendChild(corpo);
+      return li;
+    }
+  }
+  function pedirGps() {
+    if (!navigator.geolocation) { opRota.aviso = 'Este browser não dá a localização.'; render(); return; }
+    opRota.aviso = 'A pedir a localização…'; render();
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      opRota.gps = [pos.coords.latitude, pos.coords.longitude]; opRota.inicio = 'gps'; opRota.aviso = ''; render();
+    }, function () {
+      opRota.inicio = 'stand'; opRota.aviso = 'Sem acesso à localização: a rota começa no melhor stand.'; render();
+    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
   }
 
   // ── encaminhamento ─────────────────────────────────────────────────────
@@ -383,7 +711,8 @@
     main.replaceChildren();
     var m = /^#\/c\/(.+)$/.exec(location.hash);
     var c = m && porId(decodeURIComponent(m[1]));
-    if (c) { vistaCarro(main, c); document.title = c.titulo + ' · Vistoria'; }
+    if (location.hash === '#/rota') { vistaRota(main); document.title = 'Rota de visitas · Vistoria'; }
+    else if (c) { vistaCarro(main, c); document.title = c.titulo + ' · Vistoria'; }
     else { vistaLista(main); document.title = 'Vistoria · checklist de carros usados'; }
   }
   window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });

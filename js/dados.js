@@ -7,7 +7,7 @@ window.VISTORIA_DADOS = {
         ['origem', 'Origem perguntada (frota, rent-a-car, leasing, particular)'],
         ['registos', 'Nº de registos confirmado no documento'],
         ['livro', 'Livro de revisões completo'],
-        ['vin', 'Histórico Ford pelo VIN (distribuição: correia ou corrente)'],
+        ['vin', 'Histórico na marca pelo VIN (distribuição: correia ou corrente)'],
         ['relatorio', 'Relatório carVertical ou equivalente'],
         ['revisao', 'Fatura da última revisão'],
         ['chave2', '2ª chave'],
@@ -30,7 +30,7 @@ window.VISTORIA_DADOS = {
         ['travoes', 'Travagem forte a direito, sem puxar nem vibrar'],
         ['direcao', 'Direção alinhada, sem vibração no volante'],
         ['suspensao', 'Suspensão sem ruídos em lombas'],
-        ['mhev', 'Start-stop e sistema híbrido 48 V a funcionar']
+        ['mhev', 'Start-stop e sistema híbrido (48 V) ou GPL a funcionar']
       ]
     },
     {
@@ -50,12 +50,12 @@ window.VISTORIA_DADOS = {
         ['sensores', 'Câmara e sensores de estacionamento'],
         ['desgaste', 'Desgaste de bancos e volante coerente com os km'],
         ['traseiro', 'Espaço atrás testado'],
-        ['mala', 'Mala e MegaBox (tampa, ralo, tapetes)']
+        ['mala', 'Mala (tampa, tapetes; MegaBox e ralo no Puma)']
       ]
     },
     {
       id: 'negocio', titulo: 'Negócio', itens: [
-        ['garantia', 'Garantia por escrito (motor, caixa, 48 V)'],
+        ['garantia', 'Garantia por escrito (motor, caixa, sistema híbrido / GPL)'],
         ['chavemao', 'Preço chave na mão (registo e taxas incluídos)'],
         ['taxas', 'Sem taxas extra (financiamento, preparação)'],
         ['desconto', 'Desconto negociado (ex-frota, km altos)'],
@@ -64,42 +64,147 @@ window.VISTORIA_DADOS = {
     }
   ],
 
+  // pin: coordenadas "lat,lng" do stand (ou link do Google Maps); o particular de Aldoar é aproximado.
+  // rota: true = marcado para visita. ids 'sv-…' = código do anúncio no Standvirtual.
+  // Carros novos aqui entram nos telemóveis sem apagar notas (os que apagaste não voltam).
   carros: [
     {
-      id: 'socar-canidelo', ordem: 1, titulo: 'Puma Titanium 2023',
+      id: 'socar-canidelo', ordem: 1, titulo: 'Puma Titanium 2023', pin: '41.128677,-8.642271', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1sLp.html',
       stand: 'Socar Automóveis', local: 'Canidelo, Gaia', preco: 15450, km: 70000, registo: '05/2023',
       notas: 'Na Ford em revisão (falei com o vendedor). Pedir fatura e relatório da revisão. Cor: ficha diz cinzento, descrição diz branco.'
     },
     {
-      id: 'scar-2023', ordem: 2, titulo: 'Puma Titanium 2023',
+      id: 'scar-2023', ordem: 2, titulo: 'Puma Titanium 2023', pin: '41.312487,-8.580629', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1swl.html',
       stand: 'Scar Automóveis', local: 'Bougado, Trofa', preco: 14750, km: 93806, registo: '03/2023',
       notas: '1 registo, livro completo, 24 meses de garantia, chave na mão. Cruise control adaptativo.'
     },
     {
-      id: 'particular-aldoar', ordem: 3, titulo: 'Puma ST-Line 2022 (particular)',
+      id: 'particular-aldoar', ordem: 3, titulo: 'Puma ST-Line 2022 (particular)', pin: '41.1700,-8.6650', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-ID8Q1glL.html',
       stand: 'Particular', local: 'Aldoar, Porto', preco: 12990, km: 89917, registo: '09/2022',
       notas: 'Negociável, 1 registo, livro completo. Sem garantia: só com inspeção independente.'
     },
     {
-      id: 'scar-2022', ordem: 4, titulo: 'Puma Titanium 2022',
+      id: 'scar-2022', ordem: 4, titulo: 'Puma Titanium 2022', pin: '41.312487,-8.580629', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1g1A.html',
       stand: 'Scar Automóveis', local: 'Bougado, Trofa', preco: 14250, km: 93673, registo: '10/2022',
       notas: 'Livro completo, 24 meses de garantia, chave na mão.'
     },
     {
-      id: 'dacar-stline', ordem: 5, titulo: 'Puma ST-Line 2023',
+      id: 'dacar-stline', ordem: 5, titulo: 'Puma ST-Line 2023', pin: '41.338266,-8.52442', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-ID8Q1uEx.html',
       stand: 'Dacar Automóveis', local: 'Trofa', preco: 14499, km: 82852, registo: '06/2023',
       notas: 'Livro de revisões não confirmado. Lote de vários Pumas: provável ex-frota. Comparar com o Titanium 2023 de 97 461 km (13 599 €). Perguntar o que cobre a "garantia Premium".'
     },
     {
-      id: 'maiamotor', ordem: 6, titulo: 'Puma Titanium 2023',
+      id: 'maiamotor', ordem: 6, titulo: 'Puma Titanium 2023', pin: '41.234271,-8.621756', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8PYT4H.html',
       stand: 'Maiamotor', local: 'Maia', preco: 14990, km: 95200, registo: '07/2023',
       notas: 'Anúncio sem origem, registos nem livro. Taxa de 500 € com financiamento externo. Margem para negociar.'
+    },
+    {
+      id: 'sv-ID8Q1iWC', ordem: 7, titulo: 'Focus SW 2023 (aut.)', pin: '41.118644,-8.615325', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ID8Q1iWC.html',
+      stand: 'Prime-Select', local: 'Canidelo, Gaia', preco: 14900, km: 87421, registo: '03/2023',
+      notas: 'Versão por confirmar, 125 cv, automática, cinzento. Morada: Av. Infante Dom Henrique 476, 4400-179. Versão não indicada no anúncio: confirmar se é o 1.0 EcoBoost MHEV.'
+    },
+    {
+      id: 'sv-ID8Q0dg4', ordem: 8, titulo: 'Focus SW ST-Line 2022', pin: '41.19008,-8.49897', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ver-1-0-ecoboost-mhev-st-line-ID8Q0dg4.html',
+      stand: 'SampaioCar', local: 'Valongo', preco: 15990, km: 71106, registo: '11/2022',
+      notas: '1.0 EcoBoost MHEV ST-Line, 125 cv, manual, preto. Morada: Rua Dr. Costa Almeida, 99.'
+    },
+    {
+      id: 'sv-ID8Q19iO', ordem: 9, titulo: 'Focus SW ST-Line 2023 (aut.)', pin: '41.175303,-8.646567', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ver-1-0-ecoboost-st-line-aut-ID8Q19iO.html',
+      stand: 'Hertz Carros Usados', local: 'Ramalde, Porto', preco: 15190, km: 97100, registo: '02/2023',
+      notas: '1.0 EcoBoost ST-Line Aut., 125 cv, automática, cinzento. Morada: Rua Eng. Ferreira Dias nº 805-807, Porto. Automático sem "MHEV" na versão: confirmar se tem o sistema híbrido 48 V. Ex-Hertz (rent-a-car).'
+    },
+    {
+      id: 'sv-ID8POgG8', ordem: 10, titulo: 'Focus SW ST-Line 2023 (aut.)', pin: '41.175303,-8.646567', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ver-1-0-ecoboost-mhev-st-line-aut-ID8POgG8.html',
+      stand: 'Hertz Carros Usados', local: 'Ramalde, Porto', preco: 15190, km: 92632, registo: '02/2023',
+      notas: '1.0 EcoBoost MHEV ST-Line Aut., 125 cv, automática, preto. Morada: Rua Eng. Ferreira Dias nº 805-807, Porto. Anunciado como MHEV automático: confirmar o sistema híbrido 48 V. Ex-Hertz (rent-a-car).'
+    },
+    {
+      id: 'sv-ID8Q1hCp', ordem: 11, titulo: 'Focus SW ST-Line 2023', pin: '41.184358,-8.458372', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ver-1-0-ecoboost-st-line-ID8Q1hCp.html',
+      stand: 'CentralCar', local: 'Campo, Valongo', preco: 14950, km: 87000, registo: '06/2023',
+      notas: '1.0 EcoBoost ST-Line, 125 cv, manual, azul. Morada: Rua Central de Campo 2100, Campo. Versão sem "MHEV" no anúncio: confirmar o sistema híbrido 48 V.'
+    },
+    {
+      id: 'sv-ID8PZP2r', ordem: 12, titulo: 'Focus SW ST-Line 2023 (aut.)', pin: '41.118644,-8.615325', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ver-1-0-ecoboost-mhev-st-line-aut-ID8PZP2r.html',
+      stand: 'Prime-Select', local: 'Canidelo, Gaia', preco: 15900, km: 76008, registo: '02/2023',
+      notas: '1.0 EcoBoost MHEV ST-Line Aut., 125 cv, automática, azul. Morada: Av. Infante Dom Henrique 476, 4400-179. Anunciado como MHEV automático: confirmar o sistema híbrido 48 V.'
+    },
+    {
+      id: 'sv-ID8PUlTl', ordem: 13, titulo: 'Focus SW Active 2023', pin: '41.338266,-8.52442', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ver-1-0-ecoboost-active-ID8PUlTl.html',
+      stand: 'Dacar Automóveis', local: 'Trofa', preco: 14699, km: 87462, registo: '04/2023',
+      notas: '1.0 EcoBoost Active, 125 cv, manual, preto. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Versão Active (crossover), sem "MHEV" no anúncio: confirmar o sistema híbrido 48 V.'
+    },
+    {
+      id: 'sv-ID8Q1rV7', ordem: 14, titulo: 'Puma ST-Line 2022', pin: '41.312487,-8.580629', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-ID8Q1rV7.html',
+      stand: 'Scar Automóveis', local: 'Bougado, Trofa', preco: 14250, km: 96128, registo: '10/2022',
+      notas: '1.0 EcoBoost MHEV ST-Line, 125 cv, manual, cinzento. Morada: Rua das Indústrias 2653.'
+    },
+    {
+      id: 'sv-ID8Q1rzN', ordem: 15, titulo: 'Puma Titanium 2023', pin: '41.338266,-8.52442', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1rzN.html',
+      stand: 'Dacar Automóveis', local: 'Trofa', preco: 13599, km: 97461, registo: '04/2023',
+      notas: '1.0 EcoBoost MHEV Titanium, 125 cv, manual, azul. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. É o Titanium 2023 de 97 461 km usado como comparação para o ST-Line da Dacar.'
+    },
+    {
+      id: 'sv-ID8Q1uBd', ordem: 16, titulo: 'Puma Titanium 2023', pin: '41.338266,-8.52442', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1uBd.html',
+      stand: 'Dacar Automóveis', local: 'Trofa', preco: 13799, km: 99907, registo: '04/2023',
+      notas: '1.0 EcoBoost MHEV Titanium, 125 cv, manual, branco. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa.'
+    },
+    {
+      id: 'sv-ID8Q0nwQ', ordem: 17, titulo: 'Puma Titanium 2022', pin: '41.386603,-8.528419', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q0nwQ.html',
+      stand: 'Famocar', local: 'Vila Nova de Famalicão', preco: 14380, km: 85000, registo: '10/2022',
+      notas: '1.0 EcoBoost MHEV Titanium, 125 cv, manual, cinzento. Morada: Avenida D. Afonso Henriques 3002.'
+    },
+    {
+      id: 'sv-ID8Q1o6K', ordem: 18, titulo: 'Puma ST-Line X 2022 (aut.)', pin: '41.258107,-8.657854', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-x-aut-ID8Q1o6K.html',
+      stand: 'Cunha Santos', local: 'Vilar do Pinheiro, Vila do Conde', preco: 15750, km: 95147, registo: '08/2022',
+      notas: '1.0 EcoBoost MHEV ST-Line X Aut., 125 cv, automática, preto. Morada: Via José Régio 289, Vilar do Pinheiro. ST-Line X com caixa automática de dupla embraiagem: pedir histórico de manutenção da caixa.'
+    },
+    {
+      id: 'sv-ID8Q0RAg', ordem: 19, titulo: 'Puma ST-Line 2023', pin: '41.493405,-8.5675', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-ID8Q0RAg.html',
+      stand: 'Fisacar Automóveis', local: 'Moure, Vila Verde', preco: 15900, km: 90921, registo: '05/2023',
+      notas: '1.0 EcoBoost MHEV ST-Line, 125 cv, manual, cinzento. Morada: Rua Joaquim Miranda Campelo 426.'
+    },
+    {
+      id: 'sv-ID8Q1eZx', ordem: 20, titulo: 'Puma ST-Line 2022', pin: '41.312487,-8.580629', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-ID8Q1eZx.html',
+      stand: 'Scar Automóveis', local: 'Bougado, Trofa', preco: 14250, km: 98138, registo: '09/2022',
+      notas: '1.0 EcoBoost MHEV ST-Line, 125 cv, manual, cinzento. Morada: Rua das Indústrias 2653.'
+    },
+    {
+      id: 'sv-ID8Q1sHe', ordem: 21, titulo: 'Duster ECO-G 2022', pin: '41.183886,-8.622465', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/dacia-duster-ID8Q1sHe.html',
+      stand: 'Carpick', local: 'Ramalde, Porto', preco: 15890, km: 67306, registo: '11/2022',
+      notas: 'Versão por confirmar, 100 cv, manual, cinzento. Morada: Amieira - Via Norte. Anúncio sem versão: 100 cv a GPL, deve ser o 1.0 TCe ECO-G. Confirmar.'
+    },
+    {
+      id: 'sv-ID8PZbt0', ordem: 22, titulo: 'Duster ECO-G Prestige 2022', pin: '41.16465,-8.65865', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/dacia-duster-ver-1-0-tce-eco-g-prestige-bi-fuel-ID8PZbt0.html',
+      stand: 'Flexicar Portugal', local: 'Ramalde, Porto', preco: 15990, km: 64599, registo: '01/2022',
+      notas: '1.0 TCe ECO-G Prestige Bi-Fuel, 101 cv, manual, branco. Morada: Rua de Delfim Ferreira 638. ECO-G bi-fuel (gasolina + GPL): testar a passagem para GPL.'
+    },
+    {
+      id: 'sv-ID8Q0ykg', ordem: 23, titulo: 'Mégane Sport Tourer Limited 2022', pin: '41.198693,-8.626648', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/renault-megane-sport-tourer-ver-1-3-tce-limited-ID8Q0ykg.html',
+      stand: 'Drive Point', local: 'Leça do Balio, Matosinhos', preco: 14900, km: 78729, registo: '03/2022',
+      notas: '1.3 TCe Limited, 140 cv, manual, preto. Morada: Rua da Arroteia 847, Leça do Balio.'
     }
   ]
 };

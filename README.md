@@ -25,7 +25,8 @@ Com a app já no GitHub Pages, vai a pwabuilder.com, cola o endereço e escolhe 
 
 ## Editar
 
-- Checklist e carros iniciais: `js/dados.js`
+- Checklist e carros iniciais: `js/dados.js`. Carros novos com `id` novo entram nos telemóveis já em uso sem apagar notas; os que apagaste não voltam.
+- Pin GPS (`pin`): "lat,lng" ou link longo do Google Maps. Os carros marcados para visita aparecem em **Rota**, por ordem otimizada no telemóvel (exata até 9 paragens, aproximada acima), com link para o Google Maps.
 - Interface: `js/app.js`, `app.css` (tokens da Nimble)
 - Ao mudar ficheiros, sobe a versão `CACHE` em `sw.js` para os telemóveis apanharem a atualização.
 
