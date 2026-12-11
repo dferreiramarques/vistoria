@@ -44,6 +44,30 @@
     if (txt != null) e.textContent = txt;
     return e;
   }
+  // separador de grupo na lista ordenada por stand: nome, nº de carros e marcar o stand todo para visita
+  function cabecalhoStand(grupo) {
+    var li = el('li', 'grupo');
+    var txt = el('div', 'grupo__txt');
+    txt.appendChild(el('h2', 'h2', grupo[0].stand || 'Sem stand'));
+    var locais = grupo.map(function (c) { return c.local; }).filter(function (l, i, a) { return l && a.indexOf(l) === i; });
+    txt.appendChild(el('span', 'grupo__meta', [grupo.length === 1 ? '1 carro' : grupo.length + ' carros'].concat(locais.slice(0, 2)).join(' · ')));
+    li.appendChild(txt);
+    if (grupo[0].stand) {
+      var todos = function () { return grupo.every(function (c) { return c.rota; }); };
+      var b = btn('btn btn--sm btn--toggle', '', function () {
+        var v = !todos(); grupo.forEach(function (c) { c.rota = v; }); guardar();
+        var y = window.scrollY; render(); window.scrollTo(0, y);
+        var novo = document.querySelector('.grupo [data-grupo="' + CSS.escape(grupo[0].id) + '"]');
+        if (novo) novo.focus();
+      });
+      b.dataset.grupo = grupo[0].id;
+      b.setAttribute('aria-pressed', String(todos()));
+      b.appendChild(ico('route')); b.appendChild(document.createTextNode(todos() ? 'Na visita' : 'Visitar stand'));
+      b.title = todos() ? 'Tirar estes carros da visita' : 'Marcar todos os carros deste stand para visita';
+      li.appendChild(b);
+    }
+    return li;
+  }
   function btn(cls, txt, fn, label) {
     var b = el('button', cls, txt); b.type = 'button';
     if (label) b.setAttribute('aria-label', label);
@@ -255,7 +279,14 @@
       return;
     }
     var ul = el('ul', 'cards');
+    // ordenado por stand: um separador sempre que o stand muda
+    var chaveStand = function (c) { return (c.stand || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); };
+    var grupoAtual = null;
     lista.forEach(function (c) {
+      if (ordenar === 'stand' && chaveStand(c) !== grupoAtual) {
+        grupoAtual = chaveStand(c);
+        ul.appendChild(cabecalhoStand(lista.filter(function (x) { return chaveStand(x) === grupoAtual; })));
+      }
       var r = contagem(c);
       var li = el('li');
       var a = el('a', 'card' + (c.situacao === 'descartado' ? ' card--off' : ''));

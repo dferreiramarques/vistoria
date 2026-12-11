@@ -234,3 +234,9 @@ a.btn { text-decoration: none; }
 .viewer::backdrop { background: var(--overlay); }
 .viewer img { display: block; width: 100%; max-height: calc(100vh - 80px); object-fit: contain; background: var(--bg); }
 .viewer__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 8px 8px 12px; font-size: 13px; color: var(--muted); }
+
+/* separador de grupo (lista ordenada por stand) */
+.grupo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 14px; padding: 0 2px 6px; border-bottom: 1px solid var(--border); }
+.grupo:first-child { margin-top: 0; }
+.grupo__txt { display: grid; gap: 2px; min-width: 0; }
+.grupo__meta { color: var(--muted); font-size: 13px; }
