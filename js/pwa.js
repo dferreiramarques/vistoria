@@ -4,10 +4,9 @@
 // Se mudou (novo push no GitHub), atualiza sozinha quando a app sai do ecrã,
 // ou já, se tocares em "Atualizar". Não é preciso subir versões à mão.
 (function () {
-  var FICHEIROS = ['index.html', 'app.css', 'js/theme.js', 'js/dados.js', 'js/app.js', 'js/pwa.js', 'manifest.webmanifest'];
+  var FICHEIROS = ['index.html', 'app.css', 'js/theme.js', 'js/dados.js', 'js/fotos.js', 'js/app.js', 'js/pwa.js', 'manifest.webmanifest'];
   var INTERVALO = 30 * 60 * 1000;
   var instalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var pedido = null;
 
   function $(id) { return document.getElementById(id); }
@@ -31,9 +30,33 @@
       pedido.userChoice.then(function () { pedido = null; pintarInstalar(); });
       return;
     }
-    window.alert(ios
-      ? 'No Safari: toca em Partilhar (o quadrado com a seta) e depois em "Adicionar ao ecrã principal".'
-      : 'No menu do browser (⋮), escolhe "Instalar app" ou "Adicionar ao ecrã principal". No Chrome do Android fica como uma app normal e funciona sem rede.');
+    var ua = navigator.userAgent;
+    var android = /Android/i.test(ua);
+    var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var semInstalar = /DuckDuckGo|Ddg\//i.test(ua) ? 'O DuckDuckGo' : /Focus\//.test(ua) ? 'O Firefox Focus'
+      : /FBAN|FBAV|Instagram|Line\/|; wv\)/.test(ua) ? 'Este browser' : '';
+    var safari = ios && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|DuckDuckGo|Ddg\//i.test(ua);
+    var dados = '\n\nAs notas e checklists ficam em cada browser: se já marcaste coisas aqui, faz antes ⋮ → Exportar cópia e, na app instalada, ⋮ → Importar cópia.';
+    var link = location.origin + location.pathname;
+    if (android && semInstalar) {
+      if (window.confirm(semInstalar + ' não instala apps. Abrir a Vistoria no Chrome para a instalar?' + dados)) {
+        location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+      }
+    } else if (ios && !safari) {
+      copiar(link);
+      window.alert((semInstalar ? semInstalar + ' não instala apps. ' : '') + 'No iPhone, instala pelo Safari: abre lá a Vistoria (o link já está copiado: cola-o na barra de endereço) e depois toca em Partilhar → "Adicionar ao ecrã principal".' + dados);
+    } else if (ios) {
+      window.alert('Toca em Partilhar (o quadrado com a seta) e depois em "Adicionar ao ecrã principal".');
+    } else if (semInstalar) {
+      copiar(link);
+      window.alert(semInstalar + ' não instala apps. Abre no Chrome ou no Edge (o link já está copiado) e escolhe "Instalar app".' + dados);
+    } else {
+      window.alert('No menu do browser (⋮), escolhe "Instalar app" ou "Adicionar ao ecrã principal".' +
+        (/Chrome\/|Edg\//.test(ua) ? '' : ' Se não aparecer, abre no Chrome.'));
+    }
+  }
+  function copiar(t) {
+    try { if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {}); } catch (e) { /* sem área de transferência */ }
   }
 
   // ── avisos ─────────────────────────────────────────────────────────────

@@ -2,7 +2,7 @@
 // Offline: guarda a app no primeiro acesso. Vai sempre à rede primeiro (revalidando a
 // cache HTTP), por isso um push novo chega sem subir a versão. Só a mudes para limpar caches.
 var CACHE = 'vistoria-v3';
-var FILES = ['./', 'index.html', 'app.css', 'js/theme.js', 'js/dados.js', 'js/app.js', 'js/pwa.js',
+var FILES = ['./', 'index.html', 'app.css', 'js/theme.js', 'js/dados.js', 'js/fotos.js', 'js/app.js', 'js/pwa.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
