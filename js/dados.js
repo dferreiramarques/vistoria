@@ -198,7 +198,7 @@ window.VISTORIA_DADOS = {
       id: 'sv-ID8PZbt0', ordem: 22, titulo: 'Duster ECO-G Prestige 2022', pin: '41.16465,-8.65865', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/dacia-duster-ver-1-0-tce-eco-g-prestige-bi-fuel-ID8PZbt0.html',
       stand: 'Flexicar Portugal', local: 'Ramalde, Porto', preco: 15990, km: 64599, registo: '01/2022',
-      notas: '1.0 TCe ECO-G Prestige Bi-Fuel, 101 cv, manual, branco. Morada: Rua de Delfim Ferreira 638. ECO-G bi-fuel (gasolina + GPL): testar a passagem para GPL.'
+      notas: '1.0 TCe ECO-G Prestige Bi-Fuel, 101 cv, manual, branco. Morada: Rua de Delfim Ferreira 638. ECO-G bi-fuel (gasolina + GPL): testar a passagem para GPL. Acrescem 390 € de despesas administrativas.'
     },
     {
       id: 'sv-ID8Q0ykg', ordem: 23, titulo: 'Mégane Sport Tourer Limited 2022', pin: '41.198693,-8.626648', rota: false,
@@ -307,6 +307,48 @@ window.VISTORIA_DADOS = {
       url: 'https://www.standvirtual.com/carros/anuncio/ford-kuga-ver-1-5-tdci-ecoblue-titanium-ID8PZ9Xj.html',
       stand: 'Dacar Automóveis', local: 'Trofa', preco: 15899, km: 109316, registo: '08/2022',
       notas: '1.5 TDCi EcoBlue Titanium, 120 cv, manual, cinzento. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car). Motor diesel.'
+    },
+    {
+      id: 'sv-ID8Q0JDB', ordem: 41, titulo: '2008 Active 2023', pin: '41.200460,-8.288000', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-2008-ver-1-2-puretech-active-ID8Q0JDB.html',
+      stand: 'Motorpor Usados', local: 'Penafiel', preco: 12990, km: 52232, registo: '06/2023',
+      notas: '1.2 PureTech Active, 102 cv, manual, cinzento. Morada: Rua da Capela de Chãos, Milhundos. 36 meses de garantia do stand. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver o nível e o consumo de óleo, e confirmar na rede Stellantis se o carro está abrangido pela garantia alargada da correia. O anúncio fala de descontos ligados a financiamento Montepio: confirmar que os 12 990 € não dependem de financiar.'
+    },
+    {
+      id: 'sv-ID8Q0ANH', ordem: 42, titulo: 'Tipo Station Wagon 2023', pin: '41.183035,-8.149095', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/fiat-tipo-station-wagon-ver-1-0-gse-t3-ID8Q0ANH.html',
+      stand: 'MCoutinho Usados', local: 'Marco de Canaveses', preco: 14180, km: 32819, registo: '07/2023',
+      notas: '1.0 GSE T3, 101 cv, manual, cinzento. Morada: Avenida Manuel Pereira Soares 440. 36 meses de garantia do stand. Motor Firefly 3 cilindros com corrente, sem problemas crónicos conhecidos. Poucos km para o ano. Anúncio automático: confirmar dados no stand.'
+    },
+    {
+      id: 'sv-ID8Q1h48', ordem: 43, titulo: 'Kamiq Ambition 2023', pin: '41.287410,-8.672510', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/skoda-kamiq-ver-1-0-tsi-ambition-ID8Q1h48.html',
+      stand: 'Carmisio', local: 'Vilar de Pinheiro, Vila do Conde', preco: 14900, km: 54479, registo: '11/2023',
+      notas: '1.0 TSI Ambition, 95 cv, manual, azul. Morada: Via José Régio 2222, EN 13. Motor TSI fiável, mas a versão de 95 cv é curta de potência. O preço é "no estado em que se encontra" com 18 meses de garantia por mútuo acordo; o pacote com revisão e tratamento de pintura custa mais 1 000 €.'
+    },
+    {
+      id: 'sv-ID8Q1duW', ordem: 44, titulo: 'Juke N-Connecta 2024', pin: '41.128677,-8.642271', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/nissan-juke-ver-1-0-dig-t-n-connecta-nav-ID8Q1duW.html',
+      stand: 'Socar Automóveis', local: 'Canidelo, Gaia', preco: 15850, km: 70000, registo: '03/2024',
+      notas: '1.0 DIG-T N-Connecta NAV, 114 cv, manual, cinzento. Morada: Rua da Bélgica 2549. 70 000 km redondos em menos de 3 anos (cerca de 25 000 km/ano): provável ex-rent-a-car; pedir histórico e km exatos. 18 meses de garantia. Mesmo stand do Puma Titanium.'
+    },
+    {
+      id: 'sv-ID8Q18cS', ordem: 45, titulo: '2008 Active 2024', pin: '41.112160,-8.648170', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/peugeot-2008-ver-1-2-puretech-active-ID8Q18cS.html',
+      stand: 'Caetano Peugeot', local: 'Madalena, Gaia', preco: 15890, km: 50500, registo: '02/2024',
+      notas: '1.2 PureTech Active, 102 cv, manual, cinzento. Morada: Rua do Barreiro 547. Spoticar (usado certificado da marca), 36 meses de garantia. Acrescem 300 € de despesas administrativas (16 190 € no total, acima do limite). Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver o nível e o consumo de óleo, e confirmar na rede Stellantis se o carro está abrangido pela garantia alargada da correia.'
+    },
+    {
+      id: 'sv-ID8PXh20', ordem: 46, titulo: 'C4 X You 2024', pin: '41.183035,-8.149095', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/citroen-c4-x-ver-1-2-puretech-you-ID8PXh20.html',
+      stand: 'MCoutinho Usados', local: 'Marco de Canaveses', preco: 15942, km: 40267, registo: '03/2024',
+      notas: '1.2 PureTech YOU!, 101 cv, manual, cinzento. Morada: Avenida Manuel Pereira Soares 440. 36 meses de garantia do stand. Mesmo stand do Tipo SW. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver o nível e o consumo de óleo, e confirmar na rede Stellantis se o carro está abrangido pela garantia alargada da correia.'
+    },
+    {
+      id: 'sv-ID8PNGiH', ordem: 47, titulo: 'Leon ST Style 2023', pin: '41.338266,-8.524420', rota: false,
+      url: 'https://www.standvirtual.com/carros/anuncio/seat-leon-st-ver-1-0-tsi-style-ID8PNGiH.html',
+      stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 15999, km: 36206, registo: '07/2023',
+      notas: '1.0 TSI Style, 110 cv, manual, branco. Morada: Rua Amândio Ferreira da Silva 65. 18 meses de garantia. Motor TSI fiável; no Leon de 2020 em diante testar o ecrã/infotainment (falhas de software conhecidas). Poucos km. Mesmo stand de vários Puma, Kuga e Focus SW.'
     }
   ]
 };
