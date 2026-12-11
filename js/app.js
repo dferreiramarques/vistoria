@@ -225,7 +225,7 @@
     tb.appendChild(fl);
     var sel = el('select', 'select');
     sel.setAttribute('aria-label', 'Ordenar');
-    [['ordem', 'Ranking'], ['preco', 'Preço'], ['km', 'Quilómetros'], ['pontos', 'Mais OK'], ['nota', 'A minha nota']].forEach(function (o) {
+    [['ordem', 'Ranking'], ['preco', 'Preço'], ['km', 'Quilómetros'], ['pontos', 'Mais OK'], ['nota', 'A minha nota'], ['stand', 'Stand']].forEach(function (o) {
       var op = el('option', null, 'Ordenar: ' + o[1]); op.value = o[0]; sel.appendChild(op);
     });
     sel.value = ordenar;
@@ -239,9 +239,16 @@
       preco: function (c) { return c.preco == null ? 1e9 : c.preco; },
       km: function (c) { return c.km == null ? 1e9 : c.km; },
       pontos: function (c) { var r = contagem(c); return -(r.ok * 2 - r.bad * 3 - r.warn); },
-      nota: function (c) { return -c.nota; }
+      nota: function (c) { return -c.nota; },
+      stand: function () { return 0; }
     }[ordenar];
-    lista.sort(function (a, b) { return chave(a) - chave(b) || a.ordem - b.ordem; });
+    // por stand: alfabético, sem distinguir acentos/maiúsculas; carros sem stand no fim
+    var porStand = function (a, b) {
+      if (ordenar !== 'stand') return 0;
+      if (!a.stand !== !b.stand) return a.stand ? -1 : 1;
+      return a.stand.localeCompare(b.stand, 'pt', { sensitivity: 'base' });
+    };
+    lista.sort(function (a, b) { return porStand(a, b) || chave(a) - chave(b) || a.ordem - b.ordem; });
 
     if (!lista.length) {
       main.appendChild(el('p', 'empty', filtro === 'todos' ? 'Ainda não há carros. Toca em "Carro" para juntar o primeiro.' : 'Nenhum carro com este estado.'));
