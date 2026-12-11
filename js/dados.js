@@ -95,7 +95,7 @@ window.VISTORIA_DADOS = {
     {
       id: 'dacar-stline', ordem: 5, titulo: 'Puma ST-Line 2023', pin: '41.338266,-8.52442', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-ID8Q1uEx.html',
-      stand: 'Dacar Automóveis', local: 'Trofa', preco: 14499, km: 82852, registo: '06/2023',
+      stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 14499, km: 82852, registo: '06/2023',
       notas: 'Livro de revisões não confirmado. Lote de vários Pumas: provável ex-frota. Comparar com o Titanium 2023 de 97 461 km (13 599 €). Perguntar o que cobre a "garantia Premium".'
     },
     {
@@ -143,7 +143,7 @@ window.VISTORIA_DADOS = {
     {
       id: 'sv-ID8PUlTl', ordem: 13, titulo: 'Focus SW Active 2023', pin: '41.338266,-8.52442', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-focus-sw-ver-1-0-ecoboost-active-ID8PUlTl.html',
-      stand: 'Dacar Automóveis', local: 'Trofa', preco: 14699, km: 87462, registo: '04/2023',
+      stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 14699, km: 87462, registo: '04/2023',
       notas: '1.0 EcoBoost Active, 125 cv, manual, preto. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Versão Active (crossover), sem "MHEV" no anúncio: confirmar o sistema híbrido 48 V.'
     },
     {
@@ -155,13 +155,13 @@ window.VISTORIA_DADOS = {
     {
       id: 'sv-ID8Q1rzN', ordem: 15, titulo: 'Puma Titanium 2023', pin: '41.338266,-8.52442', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1rzN.html',
-      stand: 'Dacar Automóveis', local: 'Trofa', preco: 13599, km: 97461, registo: '04/2023',
+      stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 13599, km: 97461, registo: '04/2023',
       notas: '1.0 EcoBoost MHEV Titanium, 125 cv, manual, azul. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. É o Titanium 2023 de 97 461 km usado como comparação para o ST-Line da Dacar.'
     },
     {
       id: 'sv-ID8Q1uBd', ordem: 16, titulo: 'Puma Titanium 2023', pin: '41.338266,-8.52442', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1uBd.html',
-      stand: 'Dacar Automóveis', local: 'Trofa', preco: 13799, km: 99907, registo: '04/2023',
+      stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 13799, km: 99907, registo: '04/2023',
       notas: '1.0 EcoBoost MHEV Titanium, 125 cv, manual, branco. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa.'
     },
     {
@@ -197,7 +197,7 @@ window.VISTORIA_DADOS = {
     {
       id: 'sv-ID8PZbt0', ordem: 22, titulo: 'Duster ECO-G Prestige 2022', pin: '41.16465,-8.65865', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/dacia-duster-ver-1-0-tce-eco-g-prestige-bi-fuel-ID8PZbt0.html',
-      stand: 'Flexicar Portugal', local: 'Ramalde, Porto', preco: 15990, km: 64599, registo: '01/2022',
+      stand: 'Flexicar Porto', local: 'Ramalde, Porto', preco: 15990, km: 64599, registo: '01/2022',
       notas: '1.0 TCe ECO-G Prestige Bi-Fuel, 101 cv, manual, branco. Morada: Rua de Delfim Ferreira 638. ECO-G bi-fuel (gasolina + GPL): testar a passagem para GPL. Acrescem 390 € de despesas administrativas.'
     },
     {
@@ -213,9 +213,9 @@ window.VISTORIA_DADOS = {
       notas: '1.0 EcoBoost Connected, 125 cv, manual, cinzento. Morada: Avenida Comendador Francisco Alves Quintas 523. Versão sem "MHEV" no anúncio: confirmar o sistema híbrido 48 V. A 36 km da Maia (o filtro de raio do Standvirtual não o mostrava).'
     },
     {
-      id: 'cj-45433959', ordem: 25, titulo: 'Focus SW ST-Line 2023', pin: '41.415667,-8.522963', rota: false,
+      id: 'cj-45433959', ordem: 25, titulo: 'Focus SW ST-Line 2023', pin: '41.415409,-8.52582', rota: false,
       url: 'https://www.custojusto.pt/braga/veiculos/carros-usados/carrinha/ford-focus-1-0-ecoboost-mhev-s-45433959',
-      stand: 'SS Car Automóveis', local: 'Vila Nova de Famalicão', preco: 14450, km: 60000, registo: '06/2023',
+      stand: 'SSCAR Automóveis', local: 'Vila Nova de Famalicão', preco: 14450, km: 60000, registo: '06/2023',
       notas: '1.0 EcoBoost MHEV ST-Line, 125 cv, manual, preto. Anúncio do CustoJusto: km indicados só por faixa (60 000 a 69 999), pedir o valor exato. Confirmar que é a carrinha SW (o título não diz, mas está na categoria Carrinha). 18 meses de garantia, preço chave na mão.'
     },
     {
@@ -239,25 +239,25 @@ window.VISTORIA_DADOS = {
     {
       id: 'sv-ID8Q1rz9', ordem: 29, titulo: 'Puma Titanium 2022', pin: '41.338266,-8.524420', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1rz9.html',
-      stand: 'Dacar Automóveis', local: 'Trofa', preco: 12999, km: 106530, registo: '09/2022',
+      stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 12999, km: 106530, registo: '09/2022',
       notas: '1.0 EcoBoost MHEV Titanium, 125 cv, manual, azul. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
     },
     {
       id: 'sv-ID8Q1sQP', ordem: 30, titulo: 'Puma Titanium 2023', pin: '41.338266,-8.524420', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-titanium-ID8Q1sQP.html',
-      stand: 'Dacar Automóveis', local: 'Trofa', preco: 13499, km: 115566, registo: '04/2023',
+      stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 13499, km: 115566, registo: '04/2023',
       notas: '1.0 EcoBoost MHEV Titanium, 125 cv, manual, cinzento. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
     },
     {
       id: 'sv-ID8Q0ne3', ordem: 31, titulo: 'Puma ST-Line 2022', pin: '41.338266,-8.524420', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-ID8Q0ne3.html',
-      stand: 'Dacar Automóveis', local: 'Trofa', preco: 13999, km: 114223, registo: '09/2022',
+      stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 13999, km: 114223, registo: '09/2022',
       notas: '1.0 EcoBoost MHEV ST-Line, 125 cv, manual, branco. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
     },
     {
       id: 'sv-ID8Q0kyQ', ordem: 32, titulo: 'Puma ST-Line X 2023', pin: '41.338266,-8.524420', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-puma-ver-1-0-ecoboost-mhev-st-line-x-vivid-ruby-edition-ID8Q0kyQ.html',
-      stand: 'Dacar Automóveis', local: 'Trofa', preco: 14399, km: 101036, registo: '04/2023',
+      stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 14399, km: 101036, registo: '04/2023',
       notas: '1.0 EcoBoost MHEV ST-Line X Vivid Ruby Edition, 125 cv, manual, preto. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car).'
     },
     {
@@ -305,7 +305,7 @@ window.VISTORIA_DADOS = {
     {
       id: 'sv-ID8PZ9Xj', ordem: 40, titulo: 'Kuga Titanium 2022 diesel', pin: '41.338266,-8.524420', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/ford-kuga-ver-1-5-tdci-ecoblue-titanium-ID8PZ9Xj.html',
-      stand: 'Dacar Automóveis', local: 'Trofa', preco: 15899, km: 109316, registo: '08/2022',
+      stand: 'Dacar Automóveis', local: 'Bougado, Trofa', preco: 15899, km: 109316, registo: '08/2022',
       notas: '1.5 TDCi EcoBlue Titanium, 120 cv, manual, cinzento. Morada: Rua Amândio Ferreira da Silva Nº 65, Trofa. Mais de 100 000 km: pedir histórico de revisões (provável ex-frota/rent-a-car). Motor diesel.'
     },
     {
@@ -317,7 +317,7 @@ window.VISTORIA_DADOS = {
     {
       id: 'sv-ID8Q0ANH', ordem: 42, titulo: 'Tipo Station Wagon 2023', pin: '41.183035,-8.149095', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/fiat-tipo-station-wagon-ver-1-0-gse-t3-ID8Q0ANH.html',
-      stand: 'MCoutinho Usados', local: 'Marco de Canaveses', preco: 14180, km: 32819, registo: '07/2023',
+      stand: 'MCoutinho Usados Marco', local: 'Marco de Canaveses', preco: 14180, km: 32819, registo: '07/2023',
       notas: '1.0 GSE T3, 101 cv, manual, cinzento. Morada: Avenida Manuel Pereira Soares 440. 36 meses de garantia do stand. Motor Firefly 3 cilindros com corrente, sem problemas crónicos conhecidos. Poucos km para o ano. Anúncio automático: confirmar dados no stand.'
     },
     {
@@ -341,7 +341,7 @@ window.VISTORIA_DADOS = {
     {
       id: 'sv-ID8PXh20', ordem: 46, titulo: 'C4 X You 2024', pin: '41.183035,-8.149095', rota: false,
       url: 'https://www.standvirtual.com/carros/anuncio/citroen-c4-x-ver-1-2-puretech-you-ID8PXh20.html',
-      stand: 'MCoutinho Usados', local: 'Marco de Canaveses', preco: 15942, km: 40267, registo: '03/2024',
+      stand: 'MCoutinho Usados Marco', local: 'Marco de Canaveses', preco: 15942, km: 40267, registo: '03/2024',
       notas: '1.2 PureTech YOU!, 101 cv, manual, cinzento. Morada: Avenida Manuel Pereira Soares 440. 36 meses de garantia do stand. Mesmo stand do Tipo SW. Motor 1.2 PureTech (EB2): ponto fraco conhecido é a correia de distribuição banhada em óleo, que se degrada e pode entupir o pescador da bomba de óleo. Perguntar se a correia já foi verificada/trocada, ver o nível e o consumo de óleo, e confirmar na rede Stellantis se o carro está abrangido pela garantia alargada da correia.'
     },
     {

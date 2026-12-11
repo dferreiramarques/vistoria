@@ -150,7 +150,21 @@
 
   // Carros novos em dados.js entram sem apagar nada do que já está no telemóvel.
   // Os que apagaste ficam em "apagados" e não voltam. Pins novos preenchem só pins vazios.
+  // nomes de stand que vieram diferentes de sites diferentes: o mesmo stand fica com um só nome (e um só pin)
+  var ACERTOS = [
+    { se: { stand: 'Flexicar Portugal' }, fica: { stand: 'Flexicar Porto' } },
+    { se: { stand: 'SS Car Automóveis' }, fica: { stand: 'SSCAR Automóveis', pin: '41.415409,-8.52582' } },
+    { se: { stand: 'MCoutinho Usados' }, fica: { stand: 'MCoutinho Usados Marco' } },
+    { se: { stand: 'Dacar Automóveis', local: 'Trofa' }, fica: { local: 'Bougado, Trofa' } }
+  ];
+  function acertar(c) {
+    ACERTOS.forEach(function (a) {
+      var bate = Object.keys(a.se).every(function (k) { return c[k] === a.se[k]; });
+      if (bate) Object.keys(a.fica).forEach(function (k) { c[k] = a.fica[k]; });
+    });
+  }
   function juntarIniciais(d, antigo) {
+    d.carros.forEach(acertar);
     var tem = {};
     d.carros.forEach(function (c) { tem[c.id] = c; });
     if (antigo) {
